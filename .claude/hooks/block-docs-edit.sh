@@ -6,7 +6,13 @@
 # Write/Edit 系の遮断が本丸。Bash 経路はコマンド文字列のパターン照合なので best-effort
 # （間接実行やスクリプト経由の書き込みまでは追えない）。
 
-INPUT=$(cat)
+# 先頭だけを組み込みの read で読み、続きがあるときだけ cat を起動する。
+# read はパイプを 1 バイトずつ読むため、大きい入力の全部を読むと遅い。
+if IFS= read -r -d '' -n 4096 INPUT; then
+  INPUT+=$(cat)
+fi
+# _DOCS を含まない入力は、プロセスを起動せずに終える。
+[[ "$INPUT" == *_DOCS* ]] || exit 0
 TOOL_NAME=$(echo "$INPUT" | jq -r '.tool_name // ""')
 
 # 対象パスが属するリポジトリのメイン worktree を返す（linked worktree からでも本体を指す）。
@@ -69,18 +75,16 @@ case "$TOOL_NAME" in
     # _DOCS を書き換え・削除・移動・生成する系のみ止める（閲覧・grep・lint は通す）。
     # 末尾スラッシュ無しの `rm -rf _DOCS` も対象にするため _DOCS の直後は / 空白 行末のいずれも許す。
     D='_DOCS(/|[[:space:]]|$)'
-    for pattern in \
-      "(^|[;&|]\\s*)(rm|mv|mkdir|touch|truncate)\\s+[^;&|]*$D" \
-      "(sed|perl|ruby)\\s+-[a-zA-Z]*i[a-zA-Z]*\\s+[^;&|]*$D" \
-      "(>>?|tee\\s+(-a\\s+)?)[^;&|]*$D" \
-      "(^|[;&|]\\s*)(cp|rsync)\\s+[^;&|]+\\s+[^;&|]*$D" \
-      "(^|[[:space:]])(-o|--out|--output|--out-file|--output-file)[= ]\"?[^\"[:space:];&|]*$D" \
-      "git\\s+(checkout|restore|apply|rm)\\s+[^;&|]*$D" \
-      "(^|[;&|]\\s*)(patch|find)\\s+[^;&|]*$D"; do
-      if echo "$COMMAND" | grep -qE "$pattern"; then
-        deny "$REASON"
-      fi
-    done
+    if echo "$COMMAND" |
+      grep -qE -e "(^|[;&|]\\s*)(rm|mv|mkdir|touch|truncate)\\s+[^;&|]*$D" \
+        -e "(sed|perl|ruby)\\s+-[a-zA-Z]*i[a-zA-Z]*\\s+[^;&|]*$D" \
+        -e "(>>?|tee\\s+(-a\\s+)?)[^;&|]*$D" \
+        -e "(^|[;&|]\\s*)(cp|rsync)\\s+[^;&|]+\\s+[^;&|]*$D" \
+        -e "(^|[[:space:]])(-o|--out|--output|--out-file|--output-file)[= ]\"?[^\"[:space:];&|]*$D" \
+        -e "git\\s+(checkout|restore|apply|rm)\\s+[^;&|]*$D" \
+        -e "(^|[;&|]\\s*)(patch|find)\\s+[^;&|]*$D"; then
+      deny "$REASON"
+    fi
     ;;
 esac
 
