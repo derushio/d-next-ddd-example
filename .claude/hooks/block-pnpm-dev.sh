@@ -2,7 +2,13 @@
 # pnpm dev の直接実行を禁止し、make dev の使用を強制する。
 # DB起動・portless URL自動設定が make dev 経由でのみ行われるため。
 
-INPUT=$(cat)
+# 先頭だけを組み込みの read で読み、続きがあるときだけ cat を起動する。
+# read はパイプを 1 バイトずつ読むため、大きい入力の全部を読むと遅い。
+if IFS= read -r -d '' -n 4096 INPUT; then
+  INPUT+=$(cat)
+fi
+# pnpm と、その後ろの dev を含まない入力は、プロセスを起動せずに終える。
+[[ "$INPUT" == *pnpm*dev* ]] || exit 0
 COMMAND=$(echo "$INPUT" | jq -r '.tool_input.command // ""')
 
 # pnpm dev にマッチ（pnpm dev, pnpm dev --turbopack 等）
