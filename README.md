@@ -100,7 +100,7 @@ src/
 ### 開発
 
 ```bash
-pnpm dev          # 開発サーバー起動（ポート解放 → Turbopack + DB watch + Prisma Studio）
+pnpm dev          # 開発サーバー起動（ポート解放 → Turbopack + DB watch）
 pnpm stop-dev     # ポート解放のみ（必要時のみ）
 pnpm build        # プロダクションビルド
 pnpm start        # プロダクションサーバー起動

@@ -295,7 +295,7 @@ pnpm check                 # 品質チェック（commit前推奨）
 
 - **Next.js**: `portless run next dev --turbopack` でホスト実行（ポート自動管理）
 - **PostgreSQL**: Traefik TCP routing 経由でコンテナ実行（`ports:` なし）
-- **Prisma Studio**: `--port 0` でOS空きポート自動割当
+- **Prisma Studio**: `make dev` は起動しない。使うときに `pnpm db:studio` で起動する。`--port 0` でOS空きポート自動割当
 
 ### worktree分離
 
