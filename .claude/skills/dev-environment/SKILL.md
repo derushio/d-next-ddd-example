@@ -488,11 +488,18 @@ PostgreSQL コンテナには必ず healthcheck を設定すること。
 services:
   pg:
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U postgres"]
-      interval: 10s
+      # 接続先は 127.0.0.1 を指定する。postgres イメージは初期化のあいだ、unix ソケットだけで
+      # 待ち受ける一時サーバーを起動するため、省くと初期化の途中で healthy になる。
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U postgres"]
+      # 検査のたびにコンテナの中でプロセスが起動し、worktree の数だけ重なる。起動中だけ
+      # start_interval の間隔で検査し、healthy になったあとは interval の間隔にする。
+      # start_period のうちに healthy にならないと、次の検査は interval のあとになる。Traefik は
+      # healthy になるまで転送しないため、start_period はリカバリの時間より十分に長くする。
+      interval: 1h
       timeout: 5s
       retries: 5
-      start_period: 10s
+      start_period: 10m
+      start_interval: 1s
 ```
 
 ### 理由
