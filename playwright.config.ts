@@ -52,6 +52,15 @@ function resolveBaseUrl(): string {
 const baseURL = resolveBaseUrl();
 
 /**
+ * トレースと録画を記録する条件
+ *
+ * retain-on-failure は成功するテストも最後まで記録してから捨てるため、テストの本数だけ CPU を使う。
+ * 再試行する CI では、失敗したテストの最初の再試行だけを記録する。
+ * 再試行しない実行（test:e2e:ui / :debug / :headed）では、失敗の記録を残せる retain-on-failure にする。
+ */
+const recordMode = process.env.CI ? 'on-first-retry' : 'retain-on-failure';
+
+/**
  * @see https://playwright.dev/docs/test-configuration
  */
 export default defineConfig({
@@ -69,9 +78,9 @@ export default defineConfig({
   use: {
     baseURL,
     ignoreHTTPSErrors: true,
-    trace: 'retain-on-failure',
+    trace: recordMode,
     screenshot: 'only-on-failure',
-    video: 'retain-on-failure',
+    video: recordMode,
     launchOptions: {
       slowMo: Number(process.env.PLAYWRIGHT_SLOW_MO ?? 0),
     },

@@ -98,10 +98,10 @@ export default defineConfig({
   ],
   use: {
     baseURL,
-    // ✅ 失敗時のみトレースを保持（CIでのデバッグに有効）
-    trace: 'retain-on-failure',
+    // ✅ CI では、失敗したテストの最初の再試行だけを記録する（成功するテストを記録しない）
+    trace: process.env.CI ? 'on-first-retry' : 'retain-on-failure',
     screenshot: 'only-on-failure',
-    video: 'retain-on-failure',
+    video: process.env.CI ? 'on-first-retry' : 'retain-on-failure',
   },
   projects: [
     { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
@@ -119,7 +119,7 @@ export default defineConfig({
 
 **CI での重要設定**:
 
-- `trace: 'retain-on-failure'` — 失敗テストのみトレースを保存（全テストでは容量大）
+- `trace` と `video` は、`CI` 設定時は `'on-first-retry'`、それ以外は `'retain-on-failure'` — 成功するテストを記録しない
 - `build && start` — 本番ビルドをテストすることで dev サーバーの差異を検出
 - `retries: 2` — CI 環境の不安定性に対応
 
@@ -253,8 +253,8 @@ tests/
 
 ### Playwright 設定
 
-- [ ] `trace: 'retain-on-failure'` を設定している（`'on'` は容量超過の原因）
-- [ ] `screenshot: 'only-on-failure'`, `video: 'retain-on-failure'` を設定
+- [ ] `trace` と `video` を、`CI` 設定時は `'on-first-retry'`、それ以外は `'retain-on-failure'` にしている
+- [ ] `screenshot: 'only-on-failure'` を設定
 - [ ] CI 環境の webServer は `pnpm build && pnpm start` を使用
 - [ ] `reuseExistingServer: !process.env.CI` でローカル開発サーバーを再利用
 

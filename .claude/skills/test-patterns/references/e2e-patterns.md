@@ -291,8 +291,8 @@ export default defineConfig({
     baseURL: process.env.NEXT_PUBLIC_BASE_URL,
 
     // 🎬 視覚的確認のための設定
-    trace: 'on', // 全テストでトレース記録
-    video: 'retain-on-failure', // 失敗時にビデオ保存
+    trace: process.env.CI ? 'on-first-retry' : 'retain-on-failure',
+    video: process.env.CI ? 'on-first-retry' : 'retain-on-failure',
     screenshot: 'only-on-failure', // 失敗時にスクリーンショット
 
     // 🐌 開発時はスローモーション（500ms間隔）

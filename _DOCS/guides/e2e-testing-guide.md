@@ -87,8 +87,8 @@ export default defineConfig({
   baseURL: 'http://localhost:3000',
 
   // 🎬 視覚的確認のための設定
-  trace: 'on', // 全テストでトレース記録
-  video: 'retain-on-failure', // 失敗時にビデオ保存
+  trace: recordMode, // CI では 'on-first-retry'、それ以外は 'retain-on-failure'
+  video: recordMode,
   screenshot: 'only-on-failure', // 失敗時にスクリーンショット
 
   // 🐌 開発時はスローモーション（500ms間隔）
