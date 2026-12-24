@@ -1,7 +1,9 @@
 import 'reflect-metadata';
 import '@testing-library/jest-dom';
 
-import { faker } from '@faker-js/faker';
+// ルートから import すると、テストのファイルごとにすべての言語のデータを読み込む。
+// `/locale/en` の faker は、ルートの faker と同じインスタンス
+import { faker } from '@faker-js/faker/locale/en';
 // DI Container のテスト用設定
 import { container } from 'tsyringe';
 import { beforeEach } from 'vitest';
