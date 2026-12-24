@@ -32,7 +32,6 @@ d-next-ddd-example/
 ├── _templates/             # Hygenコード生成テンプレート
 ├── scripts/                # ユーティリティスクリプト
 ├── .claude/                # Claude Code設定
-├── .serena/                # Serena MCP設定
 ├── next.config.ts          # Next.js設定
 ├── biome.json              # Biome設定（Lint + Format）
 ├── vitest.config.ts        # Vitest設定
