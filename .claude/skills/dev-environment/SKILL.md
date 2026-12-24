@@ -45,10 +45,9 @@ PostgreSQLはTraefik TCP routing経由で接続し、worktreeごとにCOMPOSE_PR
 
 #### `make dev`
 - `make up` を実行後、`pnpm dev` で開発サーバーを起動
-- `pnpm dev` は以下の3プロセスを並列起動（`run-p` で管理）:
+- `pnpm dev` は以下の2プロセスを並列起動（`run-p` で管理）:
   - `next:dev`: `portless run next dev --turbopack`（Next.js開発サーバー、portless経由）
   - `db:generate:watch`: `prisma generate --sql --watch`（スキーマ変更を自動検知してClientを再生成）
-  - `db:studio`: `prisma studio --browser none --port 0`（Prisma Studio、OS空きポートを自動割当）
 - 開発サーバーは portless プロキシ経由でアクセス
 - アクセスURLは `portless list` で確認
 - 最も頻繁に使用するコマンド
@@ -310,7 +309,7 @@ make dev
 ### DB操作
 
 ```bash
-# Prisma Studio（DB GUI）を起動
+# Prisma Studio（DB GUI）を起動する。make dev は起動しない。使い終わったら Ctrl+C で止める
 pnpm db:studio
 
 # マイグレーションファイルを作成

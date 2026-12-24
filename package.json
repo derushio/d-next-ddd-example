@@ -61,7 +61,7 @@
   },
   "private": true,
   "scripts": {
-    "dev": "pnpm run-p next:dev db:generate:watch db:studio",
+    "dev": "pnpm run-p next:dev db:generate:watch",
     "build": "pnpm run-s db:generate next:build",
     "start": "pnpm next:start",
     "check": "pnpm run-s format type-check lint test:unit",
