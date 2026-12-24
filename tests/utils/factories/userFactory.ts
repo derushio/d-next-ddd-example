@@ -1,4 +1,4 @@
-import { faker } from '@faker-js/faker';
+import { faker } from '@faker-js/faker/locale/en';
 import { Factory } from 'fishery';
 import { User } from '@/layers/domain/entities/User';
 import { Email } from '@/layers/domain/value-objects/Email';

@@ -1,4 +1,4 @@
-import { faker } from '@faker-js/faker';
+import { faker } from '@faker-js/faker/locale/en';
 import { Factory } from 'fishery';
 import { UserSession } from '@/layers/domain/entities/UserSession';
 import { SessionId } from '@/layers/domain/value-objects/SessionId';

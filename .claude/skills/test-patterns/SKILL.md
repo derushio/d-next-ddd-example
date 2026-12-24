@@ -182,7 +182,7 @@ it('ユーザーを取得できる', async () => {
 
 ```typescript
 // tests/utils/factories/productFactory.ts
-import { faker } from '@faker-js/faker';
+import { faker } from '@faker-js/faker/locale/en';
 import { Factory } from 'fishery';
 import { Product } from '@/layers/domain/entities/Product';
 

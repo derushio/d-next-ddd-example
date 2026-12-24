@@ -33,7 +33,7 @@ description: |
 
 ```typescript
 // tests/utils/factories/userFactory.ts
-import { faker } from '@faker-js/faker';
+import { faker } from '@faker-js/faker/locale/en';
 import { Factory } from 'fishery';
 import { Email } from '@/layers/domain/value-objects/Email';
 import { User } from '@/layers/domain/entities/User';
@@ -62,7 +62,7 @@ export const userFactory = Factory.define<User, UserTransientParams>(
 
 ```typescript
 // tests/utils/factories/userFactory.ts (userPrismaDataFactory も同一ファイルに定義)
-import { faker } from '@faker-js/faker';
+import { faker } from '@faker-js/faker/locale/en';
 import { Factory } from 'fishery';
 import { UserId } from '@/layers/domain/value-objects/UserId';
 
@@ -178,7 +178,7 @@ export default defineConfig({
 import 'reflect-metadata';
 import '@testing-library/jest-dom';
 import { container } from 'tsyringe';
-import { faker } from '@faker-js/faker';
+import { faker } from '@faker-js/faker/locale/en';
 import { beforeEach } from 'vitest';
 
 // テスト前にコンテナをクリア・fakerシードをリセット（再現性確保）
@@ -199,7 +199,7 @@ beforeEach(() => {
 
 ```typescript
 // tests/utils/factories/productFactory.ts
-import { faker } from '@faker-js/faker';
+import { faker } from '@faker-js/faker/locale/en';
 import { Factory } from 'fishery';
 import { Product } from '@/layers/domain/entities/Product';
 
